@@ -26,4 +26,21 @@ public class JogoTest {
 
         assertFalse(jogo.avaliar(10));
     }
+    @Test
+    void deveConsiderarJogosComMesmoIdIguais() {
+
+        Jogo jogo1 = new Jogo("Minecraft", 100, 1, 10, Genero.AVENTURA, true, 10);
+        Jogo jogo2 = new Jogo("Minecraft", 100, 1, 10, Genero.AVENTURA, true, 10);
+
+        assertTrue(jogo1.equals(jogo2));
+
+    }
+    @Test
+    void deveConsiderarJogosComIdsDiferentes() {
+        Jogo jogo1 = new Jogo("Minecraft", 100, 1, 10, Genero.AVENTURA, true, 10);
+        Jogo jogo2 = new Jogo("Terraria", 100, 2, 10, Genero.AVENTURA, true, 10);
+        assertFalse(jogo1.equals(jogo2));
+
+
+    }
 }

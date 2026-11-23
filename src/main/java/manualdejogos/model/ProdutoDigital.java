@@ -56,4 +56,17 @@ public abstract class ProdutoDigital {
                 + "\nPreço Base: R$ " + String.format("%.2f", precoBase)
                 + "\nPreço Final: R$ " + String.format("%.2f", calcularPrecoFinal());
     }
+
+    @Override
+    public boolean equals (Object obj){
+        if (this == obj){
+            return true;
+
+        }
+        if (!(obj instanceof ProdutoDigital produto)){
+            return false;
+
+        }
+        return this.getId() == produto.getId();
+    }
 }
