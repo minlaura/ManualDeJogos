@@ -26,8 +26,13 @@ public class Loja {
     }
 
     public void adicionarProduto(ProdutoDigital produto) {
+        if (catalogo.containsKey(produto.getId())) {
+
+            throw new ProdutoJaCadastrado();
+        }
         catalogo.put(produto.getId(), produto);
     }
+
 
     public void adicionarUsuario(Usuario usuario) {
         usuarios.add(usuario);
@@ -161,4 +166,5 @@ public class Loja {
             );
         }
     }
+
 }

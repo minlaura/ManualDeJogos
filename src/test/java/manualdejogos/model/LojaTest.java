@@ -1,6 +1,7 @@
 package manualdejogos.model;
 
 import manualdejogos.DadosIniciais;
+import manualdejogos.exception.ProdutoJaCadastrado;
 import manualdejogos.exception.ProdutoNaoEncontradoException;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -154,6 +155,21 @@ public class LojaTest {
                 ProdutoNaoEncontradoException.class,
                 () -> lojaTeste.buscarProdutosMaisBaratos()
         );
+    }
+    @Test
+    void deveImpedirCadastroDeProdutosComMesmoId() {
+        Jogo jogoComMesmoId = criarJogo("Minecraft", 10, 111);
+        Jogo jogoComMesmoId2 = criarJogo("Terraria", 10, 111);
+        loja.adicionarProduto(jogoComMesmoId);
+
+
+        assertThrows(ProdutoJaCadastrado.class,
+                () -> loja.adicionarProduto(jogoComMesmoId2));
+
+        ProdutoDigital produto= loja.buscarPorId(111);
+
+        assertSame(jogoComMesmoId, produto);
+
     }
 }
 
