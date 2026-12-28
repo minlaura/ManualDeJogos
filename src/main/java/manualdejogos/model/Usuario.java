@@ -25,9 +25,9 @@ public class Usuario {
     private int idade;
     private double saldo;
 
-    private List<ProdutoDigital> carrinho = new ArrayList<>();
-    private List<ProdutoDigital> biblioteca = new ArrayList<>();
-    private Set<ProdutoDigital> produtosFavoritos = new HashSet<>();
+    private final List<ProdutoDigital> carrinho = new ArrayList<>();
+    private final List<ProdutoDigital> biblioteca = new ArrayList<>();
+    private final Set<ProdutoDigital> produtosFavoritos = new HashSet<>();
 
     public Usuario(String nome, int idade, double saldo) {
         this.nome = nome;
@@ -126,7 +126,6 @@ public class Usuario {
         saldo -= total;
         biblioteca.addAll(produtos);
     }
-
 
     public void mostrarBiblioteca() {
         for (ProdutoDigital produto : biblioteca) {

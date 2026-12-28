@@ -1,16 +1,21 @@
 package manualdejogos.model;
 
-import manualdejogos.exception.*;
+import manualdejogos.exception.ProdutoJaCadastrado;
+import manualdejogos.exception.ProdutoNaoEncontradoException;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class Loja {
 
     private String nome;
     private String cnpj;
 
-    private Map<Integer, ProdutoDigital> catalogo = new HashMap<>();
-    private List<Usuario> usuarios = new ArrayList<>();
+    private final Map<Integer, ProdutoDigital> catalogo = new HashMap<>();
+    private final List<Usuario> usuarios = new ArrayList<>();
 
     public Loja(String nome, String cnpj) {
         this.nome = nome;
@@ -32,7 +37,6 @@ public class Loja {
         }
         catalogo.put(produto.getId(), produto);
     }
-
 
     public void adicionarUsuario(Usuario usuario) {
         usuarios.add(usuario);
@@ -68,7 +72,6 @@ public class Loja {
 
         throw new ProdutoNaoEncontradoException();
     }
-
 
     public void mostrarCatalogo() {
         for (ProdutoDigital produto : catalogo.values()) {
@@ -123,7 +126,6 @@ public class Loja {
         produto.alterarNome(novoNome);
     }
 
-
     public List<ProdutoDigital> buscarProdutosMaisBaratos() {
 
         ProdutoDigital produto = catalogo.values().stream()
@@ -140,7 +142,6 @@ public class Loja {
                 .filter(p -> p.calcularPrecoFinal() == menorPreco)
                 .toList();
     }
-
 
     public List<ProdutoDigital> buscarProdutoPorFaixaDePreco(
             double precoMinimo,

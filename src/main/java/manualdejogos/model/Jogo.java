@@ -1,10 +1,7 @@
 package manualdejogos.model;
 
 /**
- * Além das informações herdades de ProdutoDigital,
- * possui classificação de indicativa, gênero e +.
- * // teste
- *
+ * Representa um jogo com gênero, classificação indicativa, multiplayer e avaliação.
  */
 public class Jogo extends ProdutoDigital implements RestricaoEtaria, Avaliavel {
     private int idadeRecomendada;
@@ -20,9 +17,8 @@ public class Jogo extends ProdutoDigital implements RestricaoEtaria, Avaliavel {
         this.multiplayer = multiplayer;
         this.taxaDesconto = taxaDesconto;
 
-
     }
- @Override
+    @Override
     public int getIdadeRecomendada() {
         return idadeRecomendada;
     }
@@ -54,19 +50,14 @@ public class Jogo extends ProdutoDigital implements RestricaoEtaria, Avaliavel {
     public void setTaxaDesconto(double taxaDesconto) {
         this.taxaDesconto = taxaDesconto;
     }
-    public int getNotaAvaliacao(){
+    public int getNotaAvaliacao() {
         return notaAvaliacao;
 
     }
 
-    /**
-     * Calcula o preço final aplicando a taxa de desconto definida para o próprio jogo.
-     *
-     * @return preço final do jogo
-     */
     @Override
-    public boolean avaliar(int nota){
-        if (nota >= 1 && nota <=5){
+    public boolean avaliar(int nota) {
+        if (nota >= 1 && nota <= 5) {
             this.notaAvaliacao = nota;
             return true;
 
@@ -74,8 +65,11 @@ public class Jogo extends ProdutoDigital implements RestricaoEtaria, Avaliavel {
         return false;
     }
 
+    /**
+     * Calcula o preço final aplicando a taxa de desconto do jogo.
+     * @return preço final do jogo
+     */
     @Override
-
     public double calcularPrecoFinal() {
         double desconto = (getTaxaDesconto() / 100) * getPrecoBase();
         return getPrecoBase() - desconto;

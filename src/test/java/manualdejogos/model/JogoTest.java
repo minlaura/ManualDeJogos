@@ -41,6 +41,5 @@ public class JogoTest {
         Jogo jogo2 = new Jogo("Terraria", 100, 2, 10, Genero.AVENTURA, true, 10);
         assertFalse(jogo1.equals(jogo2));
 
-
     }
 }
