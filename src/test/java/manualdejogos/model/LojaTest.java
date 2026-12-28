@@ -1,20 +1,18 @@
 package manualdejogos.model;
 
-import manualdejogos.DadosIniciais;
+import manualdejogos.demo.DadosIniciais;
 import manualdejogos.exception.ProdutoJaCadastrado;
 import manualdejogos.exception.ProdutoNaoEncontradoException;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class LojaTest {
     private Loja loja;
-
 
     @BeforeEach
     void prepararDadosLoja() {
@@ -120,8 +118,6 @@ public class LojaTest {
         assertEquals(1, resultado.size());
         assertTrue(resultado.contains(jogoMaisBarato));
 
-
-
     }
 
     @Test
@@ -162,7 +158,6 @@ public class LojaTest {
         Jogo jogoComMesmoId2 = criarJogo("Terraria", 10, 111);
         loja.adicionarProduto(jogoComMesmoId);
 
-
         assertThrows(ProdutoJaCadastrado.class,
                 () -> loja.adicionarProduto(jogoComMesmoId2));
 
@@ -172,7 +167,3 @@ public class LojaTest {
 
     }
 }
-
-
-
-

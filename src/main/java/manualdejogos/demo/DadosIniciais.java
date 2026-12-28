@@ -1,4 +1,4 @@
-package manualdejogos;
+package manualdejogos.demo;
 
 import manualdejogos.model.DLC;
 import manualdejogos.model.Genero;

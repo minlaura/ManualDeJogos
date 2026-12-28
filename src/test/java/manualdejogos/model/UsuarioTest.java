@@ -1,9 +1,8 @@
 package manualdejogos.model;
 
-import manualdejogos.DadosIniciais;
+import manualdejogos.demo.DadosIniciais;
 import manualdejogos.exception.IdadeInsuficienteException;
 import manualdejogos.exception.JogoBaseNaoEncontradoException;
-import manualdejogos.exception.ProdutoNaoEncontradoException;
 import manualdejogos.exception.SaldoInsuficienteException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -72,7 +71,6 @@ public class UsuarioTest {
         assertTrue(usuario1.possuiProduto(jogo1));
         assertTrue(usuario1.possuiProduto(jogo2));
 
-
     }
 
     @Test
@@ -104,7 +102,6 @@ public class UsuarioTest {
         assertFalse(usuario1.possuiProduto(dlc));
         assertEquals(500.0, usuario1.getSaldo());
 
-
     }
 
     @Test
@@ -132,7 +129,6 @@ public class UsuarioTest {
         usuario1.finalizarCompra();
 
         assertTrue(usuario1.carrinhoEstaVazio());
-
 
     }
 
