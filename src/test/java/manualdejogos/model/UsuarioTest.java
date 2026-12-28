@@ -3,6 +3,8 @@ package manualdejogos.model;
 import manualdejogos.demo.DadosIniciais;
 import manualdejogos.exception.IdadeInsuficienteException;
 import manualdejogos.exception.JogoBaseNaoEncontradoException;
+import manualdejogos.exception.ProdutoJaAdquiridoException;
+import manualdejogos.exception.ProdutoJaNoCarrinhoException;
 import manualdejogos.exception.SaldoInsuficienteException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -244,5 +246,32 @@ public class UsuarioTest {
 
         assertThrows(IllegalArgumentException.class, () -> novoUsuario.adicionarSaldo(Double.MAX_VALUE));
         assertEquals(Double.MAX_VALUE, novoUsuario.getSaldo());
+    }
+
+    @Test
+    void deveImpedirProdutoDuplicadoNoCarrinho() {
+        ProdutoDigital jogo = loja.buscarPorId(1);
+        ProdutoDigital outroObjetoComMesmoId = new Jogo("Outro nome", 100, 1, 10, Genero.AVENTURA, true, 20);
+        usuario.adicionarProdutoAoCarrinho(jogo);
+
+        assertThrows(ProdutoJaNoCarrinhoException.class,
+                () -> usuario.adicionarProdutoAoCarrinho(outroObjetoComMesmoId));
+        assertEquals(jogo.calcularPrecoFinal(), usuario.calcularTotalDoCarrinho());
+        assertEquals(500.0, usuario.getSaldo());
+    }
+
+    @Test
+    void deveImpedirCompraDeProdutoQueJaEstaNaBiblioteca()
+            throws SaldoInsuficienteException, IdadeInsuficienteException, JogoBaseNaoEncontradoException {
+        ProdutoDigital jogo = loja.buscarPorId(1);
+        ProdutoDigital outroObjetoComMesmoId = new Jogo("Outro nome", 100, 1, 10, Genero.AVENTURA, true, 20);
+        usuario.adicionarProdutoAoCarrinho(jogo);
+        usuario.finalizarCompra();
+
+        assertThrows(ProdutoJaAdquiridoException.class,
+                () -> usuario.adicionarProdutoAoCarrinho(outroObjetoComMesmoId));
+        assertTrue(usuario.carrinhoEstaVazio());
+        assertEquals(1, usuario.listarBiblioteca().size());
+        assertEquals(420.0, usuario.getSaldo());
     }
 }

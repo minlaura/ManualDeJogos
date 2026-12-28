@@ -2,6 +2,8 @@ package manualdejogos.model;
 
 import manualdejogos.exception.IdadeInsuficienteException;
 import manualdejogos.exception.JogoBaseNaoEncontradoException;
+import manualdejogos.exception.ProdutoJaAdquiridoException;
+import manualdejogos.exception.ProdutoJaNoCarrinhoException;
 import manualdejogos.exception.SaldoInsuficienteException;
 
 import java.util.ArrayList;
@@ -168,6 +170,14 @@ public class Usuario {
     }
 
     public void adicionarProdutoAoCarrinho(ProdutoDigital produto) {
+        if (possuiProduto(produto)) {
+            throw new ProdutoJaAdquiridoException();
+        }
+
+        if (carrinho.contains(produto)) {
+            throw new ProdutoJaNoCarrinhoException();
+        }
+
         carrinho.add(produto);
     }
 

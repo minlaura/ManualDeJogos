@@ -2,6 +2,8 @@ package manualdejogos.demo;
 
 import manualdejogos.exception.IdadeInsuficienteException;
 import manualdejogos.exception.JogoBaseNaoEncontradoException;
+import manualdejogos.exception.ProdutoJaAdquiridoException;
+import manualdejogos.exception.ProdutoJaNoCarrinhoException;
 import manualdejogos.exception.ProdutoNaoEncontradoException;
 import manualdejogos.exception.SaldoInsuficienteException;
 import manualdejogos.model.Genero;
@@ -92,7 +94,7 @@ public final class DemonstracaoLoja {
             usuario.finalizarCompra();
             System.out.println("Compra concluída.");
         } catch (ProdutoNaoEncontradoException | SaldoInsuficienteException
-                 | IdadeInsuficienteException | JogoBaseNaoEncontradoException e) {
+                 | IdadeInsuficienteException | JogoBaseNaoEncontradoException | ProdutoJaAdquiridoException | ProdutoJaNoCarrinhoException e) {
             System.out.println(e.getMessage());
         }
     }

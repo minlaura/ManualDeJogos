@@ -376,3 +376,9 @@ Para executar o projeto e ver a estrutura atual, consulte o [README](../README.m
 As classes de domínio retornam dados sem imprimir no terminal. `Loja.listarCatalogo()`, `Usuario.listarBiblioteca()` e `Usuario.listarProdutosFavoritos()` retornam cópias não modificáveis das coleções. Isso protege a estrutura interna: adicionar ou remover itens da coleção deve passar pelos métodos de negócio. Os objetos dos produtos continuam sendo os mesmos; não é uma cópia profunda.
 
 A classe `demo.DemonstracaoLoja` é responsável por percorrer os resultados e formatar a saída com `System.out`. Assim, o domínio pode ser reaproveitado em outras interfaces.
+
+## Validação de saldo e compras repetidas
+
+O saldo inicial pode ser zero, mas deve ser finito e não negativo. Depósitos devem ser finitos e positivos, sem deixar o saldo infinito. Se o valor for inválido, a operação lança `IllegalArgumentException` antes de alterar o saldo.
+
+Ao adicionar um produto ao carrinho, `Usuario` consulta a biblioteca e o próprio carrinho. Se o produto já existe (mesmo ID), lança `ProdutoJaAdquiridoException` ou `ProdutoJaNoCarrinhoException`, sem adicionar uma cópia ou alterar o saldo. Os testes cobrem essas falhas e preservam a compra normal de jogos e DLCs.
