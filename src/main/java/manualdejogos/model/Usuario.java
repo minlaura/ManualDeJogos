@@ -61,12 +61,7 @@ public class Usuario {
             throw new IllegalArgumentException("Valor do depósito deve ser finito e positivo.");
         }
 
-        double novoSaldo = saldo + valor;
-        if (!Double.isFinite(novoSaldo)) {
-            throw new IllegalArgumentException("O saldo ultrapassaria o valor suportado.");
-        }
-
-        saldo = novoSaldo;
+        saldo += valor;
     }
 
     public boolean estaFavoritado(ProdutoDigital produto) {

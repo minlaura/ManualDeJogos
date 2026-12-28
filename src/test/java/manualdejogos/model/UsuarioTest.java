@@ -240,13 +240,6 @@ public class UsuarioTest {
         assertEquals(500.0, usuario.getSaldo());
     }
 
-    @Test
-    void deveRejeitarDepositoQueUltrapassaValorSuportado() {
-        Usuario novoUsuario = new Usuario("Teste", 18, Double.MAX_VALUE);
-
-        assertThrows(IllegalArgumentException.class, () -> novoUsuario.adicionarSaldo(Double.MAX_VALUE));
-        assertEquals(Double.MAX_VALUE, novoUsuario.getSaldo());
-    }
 
     @Test
     void deveImpedirProdutoDuplicadoNoCarrinho() {

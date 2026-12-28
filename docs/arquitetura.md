@@ -379,7 +379,7 @@ A classe `demo.DemonstracaoLoja` é responsável por percorrer os resultados e f
 
 ## Validação de saldo e compras repetidas
 
-O saldo inicial pode ser zero, mas deve ser finito e não negativo. Depósitos devem ser finitos e positivos, sem deixar o saldo infinito. Se o valor for inválido, a operação lança `IllegalArgumentException` antes de alterar o saldo.
+O saldo inicial pode ser zero, mas deve ser finito e não negativo. Depósitos devem ser finitos e positivos. Se o valor for inválido, a operação lança `IllegalArgumentException` antes de alterar o saldo.
 
 Ao adicionar um produto ao carrinho, `Usuario` consulta a biblioteca e o próprio carrinho. Se o produto já existe (mesmo ID), lança `ProdutoJaAdquiridoException` ou `ProdutoJaNoCarrinhoException`, sem adicionar uma cópia ou alterar o saldo. Os testes cobrem essas falhas e preservam a compra normal de jogos e DLCs.
 
