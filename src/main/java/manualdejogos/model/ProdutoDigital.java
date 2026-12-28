@@ -1,21 +1,19 @@
 package manualdejogos.model;
 
 /**
- * Representa um produto disponível pra compra.
+ * Representa um produto disponível para compra.
  *
  * Classe base para todos os produtos do sistema,
- * armazena as informações comuns: nomes, preço base e identificador.
+ * armazena as informações comuns: nome, preço base e identificador.
  *
- * Cada produto deve implementar sua própria regra de cálcylo do preço final.
+ * Cada produto deve implementar sua própria regra de cálculo do preço final.
  *
  */
-
-
 
 public abstract class ProdutoDigital {
     private String nome;
     private double precoBase;
-    private int id;
+    private final int id;
 
     public ProdutoDigital(String nome, double precoBase, int id) {
         this.nome = nome;
@@ -43,10 +41,9 @@ public abstract class ProdutoDigital {
     /**
      * Cada classe derivada aplica a sua própria regra de cálculo, considerando descontos/valores específicos.
      *
-     * @return  preço final de jogo
+     * @return preço final do produto
      */
     public abstract double calcularPrecoFinal();
-
 
     @Override
     public String toString() {
@@ -58,15 +55,20 @@ public abstract class ProdutoDigital {
     }
 
     @Override
-    public boolean equals (Object obj){
-        if (this == obj){
+    public boolean equals(Object obj) {
+        if (this == obj) {
             return true;
 
         }
-        if (!(obj instanceof ProdutoDigital produto)){
+        if (!(obj instanceof ProdutoDigital produto)) {
             return false;
 
         }
         return this.getId() == produto.getId();
+    }
+
+    @Override
+    public int hashCode() {
+        return Integer.hashCode(id);
     }
 }
