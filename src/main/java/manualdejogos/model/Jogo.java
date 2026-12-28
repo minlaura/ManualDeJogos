@@ -15,6 +15,7 @@ public class Jogo extends ProdutoDigital implements RestricaoEtaria, Avaliavel {
         this.idadeRecomendada = idadeRecomendada;
         this.genero = genero;
         this.multiplayer = multiplayer;
+        validarTaxaDesconto(taxaDesconto);
         this.taxaDesconto = taxaDesconto;
 
     }
@@ -48,8 +49,16 @@ public class Jogo extends ProdutoDigital implements RestricaoEtaria, Avaliavel {
     }
 
     public void setTaxaDesconto(double taxaDesconto) {
+        validarTaxaDesconto(taxaDesconto);
         this.taxaDesconto = taxaDesconto;
     }
+
+    private static void validarTaxaDesconto(double taxaDesconto) {
+        if (!Double.isFinite(taxaDesconto) || taxaDesconto < 0 || taxaDesconto > 100) {
+            throw new IllegalArgumentException("Taxa de desconto deve estar entre 0 e 100.");
+        }
+    }
+
     public int getNotaAvaliacao() {
         return notaAvaliacao;
 

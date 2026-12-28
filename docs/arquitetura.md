@@ -382,3 +382,7 @@ A classe `demo.DemonstracaoLoja` é responsável por percorrer os resultados e f
 O saldo inicial pode ser zero, mas deve ser finito e não negativo. Depósitos devem ser finitos e positivos, sem deixar o saldo infinito. Se o valor for inválido, a operação lança `IllegalArgumentException` antes de alterar o saldo.
 
 Ao adicionar um produto ao carrinho, `Usuario` consulta a biblioteca e o próprio carrinho. Se o produto já existe (mesmo ID), lança `ProdutoJaAdquiridoException` ou `ProdutoJaNoCarrinhoException`, sem adicionar uma cópia ou alterar o saldo. Os testes cobrem essas falhas e preservam a compra normal de jogos e DLCs.
+
+## Validação de preços e descontos
+
+Todo produto possui preço base finito e não negativo, validado no construtor de `ProdutoDigital`. A classe `Jogo` valida que a taxa de desconto é finita e está entre 0 e 100, tanto na criação quanto na alteração. Isso preserva os preços gratuitos e impede valores negativos ou indefinidos. A DLC mantém a regra original de metade do desconto do jogo base.

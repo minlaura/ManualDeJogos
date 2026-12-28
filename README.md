@@ -8,7 +8,7 @@ Projeto de estudo em **Java 26** que simula uma loja de jogos digitais, com cat�
 - Busca por ID, nome, gênero e faixa de preço; consulta aos produtos mais baratos, incluindo empates.
 - Carrinho de compras sem itens repetidos, saldo validado, biblioteca e favoritos.
 - Compra validada por saldo, classificação indicativa e dependência de jogo base; produtos já adquiridos não podem ser comprados novamente.
-- Cálculo polimórfico de preços e descontos.
+- Cálculo polimórfico de preços e descontos, com preço não negativo e desconto de 0 a 100%.
 
 As regras de compra são verificadas antes de alterar saldo ou biblioteca, evitando compras parcialmente concluídas. A demonstração em terminal apresenta consultas, favoritos e uma compra de jogo com DLC.
 
@@ -60,7 +60,7 @@ Leia a [documentação de arquitetura e decisões](docs/arquitetura.md) para con
 
 ## Testes
 
-Os testes com JUnit 5 cobrem consultas do catálogo, IDs duplicados, igualdade por ID, favoritos, avaliação, compra de DLC, saldo e idade insuficientes, depósitos inválidos e compra duplicada. Também verificam que uma compra inválida não altera saldo nem biblioteca.
+Os testes com JUnit 5 cobrem consultas do catálogo, IDs duplicados, igualdade por ID, favoritos, avaliação, compra de DLC, saldo e idade insuficientes, depósitos inválidos, compra duplicada e limites de preço e desconto. Também verificam que uma compra inválida não altera saldo nem biblioteca.
 
 ## Evolução do projeto
 

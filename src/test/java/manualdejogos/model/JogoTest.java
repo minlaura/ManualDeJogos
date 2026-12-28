@@ -42,4 +42,32 @@ public class JogoTest {
         assertFalse(jogo1.equals(jogo2));
 
     }
+
+    @Test
+    void deveRejeitarDescontoInvalidoNoConstrutor() {
+        for (double taxa : new double[]{-1, 101, Double.NaN, Double.POSITIVE_INFINITY}) {
+            assertThrows(IllegalArgumentException.class,
+                    () -> new Jogo("Jogo", 100, 1, 10, Genero.AVENTURA, true, taxa));
+        }
+    }
+
+    @Test
+    void devePreservarDescontoAnteriorQuandoAlteracaoForInvalida() {
+        for (double taxa : new double[]{-1, 101, Double.NaN, Double.POSITIVE_INFINITY}) {
+            assertThrows(IllegalArgumentException.class, () -> jogo.setTaxaDesconto(taxa));
+        }
+        assertEquals(10.0, jogo.getTaxaDesconto());
+    }
+
+    @Test
+    void deveAceitarLimitesDeDescontoECalcularPrecoDaDlc() {
+        jogo.setTaxaDesconto(0);
+        assertEquals(jogo.getPrecoBase(), jogo.calcularPrecoFinal());
+
+        jogo.setTaxaDesconto(100);
+        assertEquals(0.0, jogo.calcularPrecoFinal());
+
+        DLC dlc = new DLC("DLC", 70, 2, jogo, 5);
+        assertEquals(35.0, dlc.calcularPrecoFinal());
+    }
 }

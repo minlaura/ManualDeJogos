@@ -16,6 +16,9 @@ public abstract class ProdutoDigital {
     private final int id;
 
     public ProdutoDigital(String nome, double precoBase, int id) {
+        if (!Double.isFinite(precoBase) || precoBase < 0) {
+            throw new IllegalArgumentException("Preço base deve ser finito e não negativo.");
+        }
         this.nome = nome;
         this.precoBase = precoBase;
         this.id = id;
