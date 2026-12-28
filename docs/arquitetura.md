@@ -47,7 +47,7 @@ O catálogo permite:
 - considerar empates entre produtos com o mesmo menor preço;
 - buscar jogos com maior classificação indicativa;
 - alterar informações de produtos;
-- exibir produtos e seus respectivos IDs.
+- consultar produtos e seus respectivos IDs.
 
 ### Usuário
 
@@ -370,3 +370,9 @@ assertAll()
 ---
 
 Para executar o projeto e ver a estrutura atual, consulte o [README](../README.md).
+
+## Separação da apresentação
+
+As classes de domínio retornam dados sem imprimir no terminal. `Loja.listarCatalogo()`, `Usuario.listarBiblioteca()` e `Usuario.listarProdutosFavoritos()` retornam cópias não modificáveis das coleções. Isso protege a estrutura interna: adicionar ou remover itens da coleção deve passar pelos métodos de negócio. Os objetos dos produtos continuam sendo os mesmos; não é uma cópia profunda.
+
+A classe `demo.DemonstracaoLoja` é responsável por percorrer os resultados e formatar a saída com `System.out`. Assim, o domínio pode ser reaproveitado em outras interfaces.

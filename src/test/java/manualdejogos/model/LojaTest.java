@@ -166,4 +166,24 @@ public class LojaTest {
         assertSame(jogoComMesmoId, produto);
 
     }
+
+    @Test
+    void deveListarCatalogoSemPermitirAlteracaoDaColecao() {
+        List<ProdutoDigital> produtos = loja.listarCatalogo();
+        ProdutoDigital minecraft = loja.buscarPorId(1);
+
+        assertTrue(produtos.contains(minecraft));
+        assertThrows(UnsupportedOperationException.class, () -> produtos.remove(minecraft));
+        assertSame(minecraft, loja.buscarPorId(1));
+    }
+
+    @Test
+    void deveRetornarCopiaDoCatalogo() {
+        List<ProdutoDigital> produtos = loja.listarCatalogo();
+
+        loja.adicionarProduto(criarJogo("Novo Jogo", 20, 100));
+
+        assertEquals(produtos.size() + 1, loja.listarCatalogo().size());
+        assertFalse(produtos.contains(loja.buscarPorId(100)));
+    }
 }

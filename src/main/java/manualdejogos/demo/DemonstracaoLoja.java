@@ -30,22 +30,22 @@ public final class DemonstracaoLoja {
         loja.adicionarUsuario(usuario);
 
         titulo("CATÁLOGO");
-        loja.mostrarCatalogoComId();
+        for (ProdutoDigital produto : loja.listarCatalogo()) {
+            System.out.println(produto.getId() + " -> " + produto.getNome());
+        }
 
         titulo("DADOS DO USUÁRIO");
         System.out.println(usuario);
 
         titulo("BIBLIOTECA");
-        usuario.mostrarBiblioteca();
+        mostrarProdutos(usuario.listarBiblioteca());
 
         titulo("BUSCA POR GÊNERO");
 
         List<ProdutoDigital> produtosAcao =
                 loja.buscarPorGenero(Genero.ACAO);
 
-        for (ProdutoDigital produto : produtosAcao) {
-            System.out.println(produto);
-        }
+        mostrarProdutos(produtosAcao);
 
         titulo("FAVORITOS");
 
@@ -55,7 +55,7 @@ public final class DemonstracaoLoja {
 
             usuario.favoritarProduto(minecraft);
 
-            usuario.mostrarProdutosFavoritos();
+            mostrarProdutos(usuario.listarProdutosFavoritos());
 
         } catch (ProdutoNaoEncontradoException e) {
             System.out.println(e.getMessage());
@@ -66,18 +66,22 @@ public final class DemonstracaoLoja {
         List<ProdutoDigital> produtosPorPreco =
                 loja.buscarProdutoPorFaixaDePreco(10, 90);
 
-        for (ProdutoDigital produto : produtosPorPreco) {
-            System.out.println(produto);
-        }
+        mostrarProdutos(produtosPorPreco);
 
         titulo("COMPRA DE JOGO E DLC");
         demonstrarCompra(loja, usuario);
 
         titulo("BIBLIOTECA APÓS A COMPRA");
-        usuario.mostrarBiblioteca();
+        mostrarProdutos(usuario.listarBiblioteca());
 
         titulo("DADOS ATUALIZADOS DO USUÁRIO");
         System.out.println(usuario);
+    }
+
+    private static void mostrarProdutos(Iterable<ProdutoDigital> produtos) {
+        for (ProdutoDigital produto : produtos) {
+            System.out.println(produto);
+        }
     }
 
     private static void demonstrarCompra(Loja loja, Usuario usuario) {

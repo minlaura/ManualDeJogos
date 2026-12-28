@@ -127,10 +127,11 @@ public class Usuario {
         biblioteca.addAll(produtos);
     }
 
-    public void mostrarBiblioteca() {
-        for (ProdutoDigital produto : biblioteca) {
-            System.out.println(produto);
-        }
+    /**
+     * Retorna uma cópia não modificável dos produtos adquiridos.
+     */
+    public List<ProdutoDigital> listarBiblioteca() {
+        return List.copyOf(biblioteca);
     }
 
     public void favoritarProduto(ProdutoDigital produto) {
@@ -141,10 +142,11 @@ public class Usuario {
         produtosFavoritos.remove(produto);
     }
 
-    public void mostrarProdutosFavoritos() {
-        for (ProdutoDigital produto : produtosFavoritos) {
-            System.out.println(produto);
-        }
+    /**
+     * Retorna uma cópia não modificável dos favoritos.
+     */
+    public Set<ProdutoDigital> listarProdutosFavoritos() {
+        return Set.copyOf(produtosFavoritos);
     }
 
     // CARRINHO DE COMPRAS

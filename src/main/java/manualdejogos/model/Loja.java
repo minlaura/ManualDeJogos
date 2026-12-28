@@ -73,10 +73,11 @@ public class Loja {
         throw new ProdutoNaoEncontradoException();
     }
 
-    public void mostrarCatalogo() {
-        for (ProdutoDigital produto : catalogo.values()) {
-            System.out.println(produto);
-        }
+    /**
+     * Retorna uma cópia não modificável dos produtos do catálogo.
+     */
+    public List<ProdutoDigital> listarCatalogo() {
+        return List.copyOf(catalogo.values());
     }
 
     public List<ProdutoDigital> buscarPorGenero(Genero genero) {
@@ -156,16 +157,5 @@ public class Loja {
                 .toList();
     }
 
-    public void mostrarCatalogoComId() {
-
-        for (Map.Entry<Integer, ProdutoDigital> entrada : catalogo.entrySet()) {
-
-            System.out.println(
-                    entrada.getKey()
-                            + " -> "
-                            + entrada.getValue().getNome()
-            );
-        }
-    }
 
 }

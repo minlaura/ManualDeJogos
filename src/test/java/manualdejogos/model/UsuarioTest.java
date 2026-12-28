@@ -7,6 +7,9 @@ import manualdejogos.exception.SaldoInsuficienteException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+import java.util.Set;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 public class UsuarioTest {
@@ -183,5 +186,33 @@ public class UsuarioTest {
 
         assertTrue(usuario1.possuiProduto(dlcJogoBase));
         assertEquals(288.75, usuario1.getSaldo());
+    }
+
+    @Test
+    void deveListarBibliotecaSemPermitirAlteracaoDaColecao()
+            throws SaldoInsuficienteException, IdadeInsuficienteException, JogoBaseNaoEncontradoException {
+        ProdutoDigital jogo = loja.buscarPorId(1);
+        List<ProdutoDigital> bibliotecaAntes = usuario.listarBiblioteca();
+        usuario.adicionarProdutoAoCarrinho(jogo);
+        usuario.finalizarCompra();
+
+        List<ProdutoDigital> biblioteca = usuario.listarBiblioteca();
+        assertTrue(bibliotecaAntes.isEmpty());
+        assertTrue(biblioteca.contains(jogo));
+        assertThrows(UnsupportedOperationException.class, () -> biblioteca.remove(jogo));
+        assertTrue(usuario.possuiProduto(jogo));
+    }
+
+    @Test
+    void deveListarFavoritosSemPermitirAlteracaoDaColecao() {
+        ProdutoDigital jogo = loja.buscarPorId(1);
+        usuario.favoritarProduto(jogo);
+        Set<ProdutoDigital> favoritos = usuario.listarProdutosFavoritos();
+
+        assertTrue(favoritos.contains(jogo));
+        assertThrows(UnsupportedOperationException.class, () -> favoritos.remove(jogo));
+        usuario.desfavoritarProduto(jogo);
+        assertTrue(favoritos.contains(jogo));
+        assertTrue(usuario.listarProdutosFavoritos().isEmpty());
     }
 }
