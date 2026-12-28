@@ -215,4 +215,34 @@ public class UsuarioTest {
         assertTrue(favoritos.contains(jogo));
         assertTrue(usuario.listarProdutosFavoritos().isEmpty());
     }
+
+    @Test
+    void deveAceitarSaldoInicialZero() {
+        Usuario novoUsuario = new Usuario("Teste", 18, 0);
+        assertEquals(0, novoUsuario.getSaldo());
+    }
+
+    @Test
+    void deveRejeitarSaldoInicialInvalido() {
+        assertThrows(IllegalArgumentException.class, () -> new Usuario("Teste", 18, -1));
+        assertThrows(IllegalArgumentException.class, () -> new Usuario("Teste", 18, Double.NaN));
+        assertThrows(IllegalArgumentException.class, () -> new Usuario("Teste", 18, Double.POSITIVE_INFINITY));
+    }
+
+    @Test
+    void deveRejeitarDepositosInvalidosSemAlterarSaldo() {
+        assertThrows(IllegalArgumentException.class, () -> usuario.adicionarSaldo(-100));
+        assertThrows(IllegalArgumentException.class, () -> usuario.adicionarSaldo(0));
+        assertThrows(IllegalArgumentException.class, () -> usuario.adicionarSaldo(Double.NaN));
+        assertThrows(IllegalArgumentException.class, () -> usuario.adicionarSaldo(Double.POSITIVE_INFINITY));
+        assertEquals(500.0, usuario.getSaldo());
+    }
+
+    @Test
+    void deveRejeitarDepositoQueUltrapassaValorSuportado() {
+        Usuario novoUsuario = new Usuario("Teste", 18, Double.MAX_VALUE);
+
+        assertThrows(IllegalArgumentException.class, () -> novoUsuario.adicionarSaldo(Double.MAX_VALUE));
+        assertEquals(Double.MAX_VALUE, novoUsuario.getSaldo());
+    }
 }

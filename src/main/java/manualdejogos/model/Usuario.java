@@ -30,6 +30,9 @@ public class Usuario {
     private final Set<ProdutoDigital> produtosFavoritos = new HashSet<>();
 
     public Usuario(String nome, int idade, double saldo) {
+        if (!Double.isFinite(saldo) || saldo < 0) {
+            throw new IllegalArgumentException("Saldo inicial deve ser finito e não negativo.");
+        }
         this.nome = nome;
         this.idade = idade;
         this.saldo = saldo;
@@ -52,7 +55,16 @@ public class Usuario {
     }
 
     public void adicionarSaldo(double valor) {
-        saldo += valor;
+        if (!Double.isFinite(valor) || valor <= 0) {
+            throw new IllegalArgumentException("Valor do depósito deve ser finito e positivo.");
+        }
+
+        double novoSaldo = saldo + valor;
+        if (!Double.isFinite(novoSaldo)) {
+            throw new IllegalArgumentException("O saldo ultrapassaria o valor suportado.");
+        }
+
+        saldo = novoSaldo;
     }
 
     public boolean estaFavoritado(ProdutoDigital produto) {
